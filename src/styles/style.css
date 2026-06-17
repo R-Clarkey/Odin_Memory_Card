@@ -1,0 +1,164 @@
+:root{
+    --primary-background: #F3F4F6 ;
+    --secondary-background: #FFFFFF;
+    --card-background: #E6F0FF;
+    --card-hover-background: #d3e2f9;
+
+}
+
+html, body{
+    height: 100%;
+    overflow: hidden;
+}
+
+* {
+  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------
+        APP
+--------------- */
+
+#app{
+    display: flex;
+    flex-direction: row;
+    box-shadow: rgba(15,23,36,0.08);
+    background-color: var(--primary-background);
+    height: 100vh;
+    align-items: center;
+}
+
+/* ---------------
+        Board
+--------------- */
+
+#board-container{
+    display: flex;
+    justify-content: space-around;
+    width: 60%;
+}
+
+#board{
+    display: grid;
+    background-color: var(--secondary-background);
+    border-radius: 15px;
+    align-items: center;
+    justify-items: center;
+    grid-template-columns: repeat(4, 200px);
+    grid-template-rows: repeat(4, 200px);
+    padding: 20px;
+    gap: 14px;
+}
+
+/* ---------------
+        Options
+--------------- */
+
+#options-container{
+    display: flex;
+    justify-content: space-around;
+    width: 40%;
+}
+
+#options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--secondary-background);
+  border-radius: 15px;
+}
+
+#options-title,
+#options-restart {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.options-section {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--primary-background);    
+  border-radius: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ---------------
+        Card
+--------------- */
+
+.card{
+    background-color: var(--card-background);
+    border-radius: 7px;
+    box-shadow: 3px 6px 18px rgba(15,23,36,0.2);
+    appearance: none;
+    border: 0;
+    padding: 0;
+    width: 100px;
+    height: 140px;
+
+    perspective: 800px;
+}
+
+.card:hover{
+    cursor: pointer;
+    border: 2px solid black;
+    background-color: var(--card-hover-background);
+}
+
+.card .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+
+    transform-style: preserve-3d;
+    transition: transform 400ms cubic-bezier(.4,.2,.2,1);
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.card .front,
+.card .back {
+    position: absolute;
+    inset: 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border-radius: inherit;
+    font-size: 1.5rem;
+}
+
+.card .front {
+    background: linear-gradient(180deg,#fff,#eee);
+    color: #333;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+.card .back {
+    background: linear-gradient(180deg,#4f46e5,#7c3aed);
+    color: white;
+    transform: rotateY(180deg);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+}
+
+.card:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 4px;
+}
