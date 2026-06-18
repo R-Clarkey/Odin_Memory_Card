@@ -152,7 +152,6 @@ html, body{
 }
 
 .card .back {
-    background: linear-gradient(180deg,#4f46e5,#7c3aed);
     color: white;
     transform: rotateY(180deg);
     box-shadow: 0 6px 14px rgba(0,0,0,0.16);

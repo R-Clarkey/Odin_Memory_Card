@@ -9,7 +9,7 @@ export default function Card({card, onFlip}){
                 <div className="front">
                     ?
                 </div>
-                <div className="back">
+                <div style={`background-image: url('${card.value}.jpg');`} className="back" >
                     {card.value}
                 </div>
             </div>
